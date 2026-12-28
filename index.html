@@ -1,0 +1,1117 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOG – Build the Life You Mean to Live</title>
+  <meta name="description" content="LOG is an all-in-one personal productivity, habit streaks, Pomodoro + App Blocker, budget &amp; expenses, and daily planner app for Android.">
+  <link rel="icon" type="image/png" href="images/log_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --purple: #873DF0;
+      --purple-dark: #7028D9;
+      --purple-light: #F0E7FF;
+      --purple-mid: #E5D8FF;
+      --gold: #FFC247;
+      --green: #20A46B;
+      --bg: #F7F5FF;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF9FF;
+      --text-primary: #17152F;
+      --text-secondary: #73738A;
+      --text-muted: #B2B0C1;
+      --border: #EAE7F2;
+      --nav-bg: rgba(247, 245, 255, 0.88);
+      --shadow: 0 18px 48px rgba(135, 61, 240, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    [data-theme="dark"] {
+      --purple: #9A6BFF;
+      --purple-dark: #8750E8;
+      --purple-light: #32264D;
+      --purple-mid: #44365F;
+      --gold: #F5C84B;
+      --green: #35C58A;
+      --bg: #0D1020;
+      --surface: #171C30;
+      --surface-soft: #202840;
+      --text-primary: #F4F2FF;
+      --text-secondary: #9298AD;
+      --text-muted: #626A80;
+      --border: #30364B;
+      --nav-bg: rgba(13, 16, 32, 0.88);
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(135, 61, 240, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(154, 107, 255, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(107, 92, 231, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(107, 92, 231, 0.34);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--purple-mid);
+      background: var(--surface-soft);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .theme-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--nav-bg);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--surface);
+      color: var(--purple);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--purple);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* PHONE MOCKUP */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 340px;
+      background: #1A1633;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 28px 64px rgba(26, 22, 51, 0.22);
+    }
+
+    .phone-screen {
+      background: linear-gradient(180deg, var(--bg) 0%, var(--surface-soft) 100%);
+      border-radius: 28px;
+      padding: 18px 16px 20px;
+      color: var(--text-primary);
+    }
+
+    .phone-notch {
+      width: 96px;
+      height: 18px;
+      background: #1A1633;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .phone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .phone-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .phone-date {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .streak-pill {
+      background: rgba(56, 178, 123, 0.14);
+      color: #218558;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .mock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 16px rgba(135, 61, 240, 0.06);
+    }
+
+    .mock-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mock-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .mock-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quick-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .quick-chip div {
+      font-size: 1.05rem;
+      margin-bottom: 3px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      color: var(--purple);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--purple-mid);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--purple-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* INTERACTIVE MODULE TABS */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+      box-shadow: 0 8px 20px rgba(107, 92, 231, 0.25);
+    }
+
+    .module-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .module-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .module-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+    }
+
+    .module-points li::before {
+      content: "✓";
+      color: var(--purple);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .module-preview-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    /* STEPS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #211B47, #4B3EC4);
+      color: #fff;
+      border-radius: 28px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 24px 56px rgba(33, 27, 71, 0.24);
+    }
+
+    .cta-box h2 {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 520px;
+      margin: 0 auto 26px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #181433;
+      font-weight: 700;
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 36px 0 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    /* MOBILE VIEW */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .features-grid,
+      .module-panel,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 34px 0 28px;
+      }
+
+      .hero-grid {
+        gap: 30px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero-cta .btn,
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .module-panel {
+        padding: 20px;
+      }
+
+      .tabs-bar {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        flex: 0 0 auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="LOG Home">
+        <img src="images/log_logo.png" alt="LOG">
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#modules">Modules</a>
+        <a href="#how">How It Works</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle Light / Dark theme">🌙</button>
+        <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">Download APK</a>
+        <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#features" onclick="closeMenu()">Features</a>
+      <a href="#modules" onclick="closeMenu()">Modules</a>
+      <a href="#how" onclick="closeMenu()">How It Works</a>
+      <a href="#download" onclick="closeMenu()">Download APK</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-badge">✨ Lavender Soft UI • Android App</div>
+        <h1>Build the life you <span>mean</span> to live.</h1>
+        <p class="hero-sub">
+          Track daily activities, lock down distracting apps &amp; websites during Pomodoro focus, manage your budget &amp; expenses, and stay consistent — all in one calm app.
+        </p>
+
+        <div class="hero-cta">
+          <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">
+            Download Free (Android)
+          </a>
+          <a href="#modules" class="btn btn-secondary">
+            Explore Modules
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>🛡️ System-wide App &amp; URL Blocker</span>
+          <span>🔥 Streak Heatmaps</span>
+          <span>📱 Home Screen Widgets</span>
+        </div>
+      </div>
+
+      <!-- MOBILE APP PREVIEW -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-header">
+              <div>
+                <div class="phone-title">Today's LOG</div>
+                <div class="phone-date">Focus • Habits • Money</div>
+              </div>
+              <div class="streak-pill">🔥 14d Streak</div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-card-row">
+                <div>
+                  <div class="mock-label">App Blocker</div>
+                  <div class="mock-value">Protection Active</div>
+                  <div class="mock-sub">12 social apps &amp; URLs blocked</div>
+                </div>
+                <span style="font-size: 1.4rem;">🛡️</span>
+              </div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-card-row">
+                <div>
+                  <div class="mock-label">Pomodoro Focus</div>
+                  <div class="mock-value">25:00 Deep Work</div>
+                  <div class="mock-sub">Auto-blocks distractions</div>
+                </div>
+                <span style="font-size: 1.4rem;">🎯</span>
+              </div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-card-row">
+                <div>
+                  <div class="mock-label">Daily Budget</div>
+                  <div class="mock-value">₹420 / ₹1,000</div>
+                  <div class="mock-sub">58% remaining today</div>
+                </div>
+                <span style="font-size: 1.4rem;">💵</span>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+              <div class="quick-chip"><div>💧</div>Water</div>
+              <div class="quick-chip"><div>⏱️</div>Fasting</div>
+              <div class="quick-chip"><div>📝</div>Notes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Everything In One Place</div>
+        <h2 class="section-title">Designed for daily clarity, not clutter.</h2>
+        <p class="section-desc">
+          Replace five separate trackers with one cohesive, distraction-free Android workspace.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>App &amp; URL Blocker</h3>
+          <p>Block distracting websites across all browsers and lock native social apps—always on or automatically during Pomodoro sessions.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>Activities &amp; Check-ins</h3>
+          <p>Log daily habits in one tap, inspect streak history, and visualize consistency with monthly heatmaps and bar charts.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Pomodoro &amp; Hour Log</h3>
+          <p>Run focus timers with live Android notification controls and log hours across study, work, and personal projects.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💵</div>
+          <h3>Budget &amp; Expenses</h3>
+          <p>Track daily expenses with category donut charts, monthly spending trends, and clear budget limits.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💧</div>
+          <h3>Water &amp; Fasting</h3>
+          <p>Hit daily hydration goals and track fasting windows with smart reminders and interactive Android home screen widgets.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Notes &amp; Day Planner</h3>
+          <p>Plan priorities on a daily timeline and capture mood-tagged notes with sticky reminders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MODULES -->
+  <section class="section" id="modules">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Interactive Preview</div>
+        <h2 class="section-title">Built to work together.</h2>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" onclick="showModule('blocker', this)">App Blocker</button>
+        <button class="tab-btn" onclick="showModule('habits', this)">Habits &amp; Streaks</button>
+        <button class="tab-btn" onclick="showModule('budget', this)">Budget &amp; Expenses</button>
+        <button class="tab-btn" onclick="showModule('widgets', this)">Home Widgets</button>
+      </div>
+
+      <div class="module-panel" id="modulePanel">
+        <div>
+          <h3 id="modTitle" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 1.45rem; margin-bottom: 10px;">
+            System-Wide App &amp; URL Blocker
+          </h3>
+          <p id="modDesc" style="color: var(--text-secondary); font-size: 0.96rem;">
+            Stay in deep work without willpower. Block websites at the DNS &amp; browser level and block native mobile apps with one switch.
+          </p>
+          <ul class="module-points" id="modPoints">
+            <li>Block domains everywhere (Chrome, Brave, in-app WebViews)</li>
+            <li>Block specific paths like YouTube Shorts &amp; Instagram Reels</li>
+            <li>Auto-enable when a Pomodoro focus timer starts</li>
+          </ul>
+        </div>
+        <div class="module-preview-box" id="modPreview">
+          <div class="mock-label">Live Rule Preview</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div>
+                <div class="mock-value">▶️ YouTube</div>
+                <div class="mock-sub">youtube.com • App &amp; Web</div>
+              </div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div>
+                <div class="mock-value">📸 Instagram</div>
+                <div class="mock-sub">instagram.com • App &amp; Web</div>
+              </div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Simple Workflow</div>
+        <h2 class="section-title">Start in under 60 seconds.</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Pick your daily focus</h3>
+          <p>Set up your activities, daily budget, water goal, and distracting apps you want blocked.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Log in one tap</h3>
+          <p>Use Dashboard Quick Actions or Android Home Widgets to check in without opening deep menus.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Watch streaks compound</h3>
+          <p>Review weekly &amp; monthly graphs, heatmaps, and focus hours as your consistency grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CTA -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to build your daily rhythm?</h2>
+        <p>Free to download for Android. 100% offline, private on-device storage, and clean Lavender Soft UI.</p>
+        <div class="cta-actions">
+          <a href="https://drive.google.com/file/d/1hF8AIKGf-ktffhrLyhxaHVGxLVHR8m8Q/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-gold">
+            Download Android APK
+          </a>
+          <a href="#features" class="btn btn-outline-light">
+            View All Features
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 LOG • <a href="https://logapp.in" style="color: var(--purple); font-weight: 600;">logapp.in</a>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    const rootEl = document.documentElement;
+    const savedTheme = localStorage.getItem('log_web_theme');
+    if (savedTheme === 'dark') {
+      rootEl.setAttribute('data-theme', 'dark');
+      themeBtn.textContent = '☀️';
+    }
+    themeBtn.addEventListener('click', () => {
+      const isDark = rootEl.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        rootEl.removeAttribute('data-theme');
+        localStorage.setItem('log_web_theme', 'light');
+        themeBtn.textContent = '🌙';
+      } else {
+        rootEl.setAttribute('data-theme', 'dark');
+        localStorage.setItem('log_web_theme', 'dark');
+        themeBtn.textContent = '☀️';
+      }
+    });
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      menuBtn.textContent = isOpen ? '✕' : '☰';
+    });
+
+    function closeMenu() {
+      mobileDrawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }
+
+    const MODULES = {
+      blocker: {
+        title: 'System-Wide App & URL Blocker',
+        desc: 'Stay in deep work without willpower. Block websites at the DNS & browser level and block native mobile apps with one switch.',
+        points: [
+          'Block domains everywhere (Chrome, Brave, in-app WebViews)',
+          'Block specific paths like YouTube Shorts & Instagram Reels',
+          'Auto-enable when a Pomodoro focus timer starts'
+        ],
+        preview: `
+          <div class="mock-label">Live Rule Preview</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">▶️ YouTube</div><div class="mock-sub">youtube.com • App &amp; Web</div></div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">📸 Instagram</div><div class="mock-sub">instagram.com • App &amp; Web</div></div>
+              <span class="streak-pill">Blocked</span>
+            </div>
+          </div>`
+      },
+      habits: {
+        title: 'Activities, Streaks & Heatmaps',
+        desc: 'Turn daily intentions into visible streaks with fast check-ins, archive support, and calendar heatmaps.',
+        points: [
+          'One-tap activity check-in sheets with custom notes',
+          'Visual streak history & monthly calendar highlights',
+          'Smart activity reminders & boot-persistent schedules'
+        ],
+        preview: `
+          <div class="mock-label">Streak Snapshot</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">📚 Deep Study</div><div class="mock-sub">21 days in a row</div></div>
+              <span class="streak-pill">★ Done</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">🏃 Morning Run</div><div class="mock-sub">9 days in a row</div></div>
+              <span class="streak-pill">Pending</span>
+            </div>
+          </div>`
+      },
+      budget: {
+        title: 'Budget & Expense Tracker',
+        desc: 'Keep every rupee accounted for with category breakdowns, daily/monthly charts, and clear budget limits.',
+        points: [
+          'Interactive expense donut chart & category filters',
+          'Daily & monthly spend comparison graphs',
+          'Fast expense & income logging stored offline'
+        ],
+        preview: `
+          <div class="mock-label">Money Overview</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">Monthly Budget</div><div class="mock-sub">₹12,450 spent of ₹25,000</div></div>
+              <span class="streak-pill">49%</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">Top Category</div><div class="mock-sub">Food &amp; Groceries • 34%</div></div>
+              <span class="streak-pill">₹4,230</span>
+            </div>
+          </div>`
+      },
+      widgets: {
+        title: 'Adaptive Android Home Widgets',
+        desc: 'Log water and check your next pending activity straight from your Android home screen.',
+        points: [
+          'Pending Activity widget with next due time',
+          'Water Log widget with instant +250ml tap',
+          'Adaptive light & dark theme support'
+        ],
+        preview: `
+          <div class="mock-label">Home Screen Widgets</div>
+          <div class="mock-card" style="margin-top: 10px;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">💧 Water Log</div><div class="mock-sub">1,750 / 2,500 ml today</div></div>
+              <span class="streak-pill">+250ml</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-bottom: 0;">
+            <div class="mock-card-row">
+              <div><div class="mock-value">⏰ Next Activity</div><div class="mock-sub">Evening Review • 7:00 PM</div></div>
+              <span class="streak-pill">Ready</span>
+            </div>
+          </div>`
+      }
+    };
+
+    function showModule(key, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const data = MODULES[key];
+      document.getElementById('modTitle').textContent = data.title;
+      document.getElementById('modDesc').textContent = data.desc;
+      document.getElementById('modPoints').innerHTML = data.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('modPreview').innerHTML = data.preview;
+    }
+  </script>
+</body>
+
+</html>
