@@ -2682,7 +2682,7 @@
               </div>
             </div>
 
-            <!-- SCREEN 2: FOCUS (POMODORO) -->
+            <!-- SCREEN 2: POMODORO FOCUS -->
             <div class="phone-screen-content" id="screen-milestones">
               <div class="phone-header">
                 <button class="phone-menu-btn" onclick="toggleProfileDrawer()">
@@ -2693,99 +2693,76 @@
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                   </svg>
                 </button>
-                <div class="phone-header-title">Focus</div>
+                <div class="phone-header-title">Pomodoro Focus</div>
                 <div class="phone-header-right"></div>
               </div>
 
-              <div class="phone-chips-scroll">
-                <span class="phone-chip-item active">25m</span>
-                <span class="phone-chip-item">15m</span>
-                <span class="phone-chip-item">45m</span>
-                <span class="phone-chip-item">60m</span>
-              </div>
-
               <div class="phone-scroll-content">
-                <div class="ms-card" style="flex-direction: column; align-items: center; text-align: center; padding: 14px 12px; background: linear-gradient(135deg, #F0E7FF 0%, #FFFFFF 100%); border: 1px solid #E5D8FF;">
-                  <div style="font-size: 9px; font-weight: 700; color: var(--purple); letter-spacing: 0.08em; text-transform: uppercase;">POMODORO TIMER</div>
-                  <div style="font-size: 28px; font-weight: 800; color: var(--text-primary); margin: 4px 0 2px; font-variant-numeric: tabular-nums;">25:00</div>
-                  <div style="font-size: 10px; color: var(--text-secondary); margin-bottom: 10px;">💻 Coding Practice • Ready</div>
-                  <div style="background: var(--purple); color: #fff; font-size: 10px; font-weight: 700; padding: 6px 16px; border-radius: 10px;">▶ Start Focus</div>
+                <div style="font-size: 9px; font-weight: 800; color: var(--purple); letter-spacing: 1.2px; margin: 4px 0 8px;">QUICK PRESETS</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;">
+                  <div style="height: 76px; border-radius: 14px; background: rgba(0, 150, 136, 0.12); border: 1px solid rgba(0, 150, 136, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;">
+                    <span style="font-size: 18px;">🧘</span>
+                    <span style="font-size: 9px; font-weight: 700; color: var(--text-primary); margin-top: 3px;">Meditation</span>
+                    <span style="font-size: 8px; font-weight: 700; color: #009688;">30 min</span>
+                  </div>
+                  <div style="height: 76px; border-radius: 14px; background: rgba(76, 175, 80, 0.12); border: 1px solid rgba(76, 175, 80, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;">
+                    <span style="font-size: 18px;">🍃</span>
+                    <span style="font-size: 9px; font-weight: 700; color: var(--text-primary); margin-top: 3px;">Calm</span>
+                    <span style="font-size: 8px; font-weight: 700; color: #4CAF50;">30 min</span>
+                  </div>
+                  <div style="height: 76px; border-radius: 14px; background: rgba(135, 61, 240, 0.12); border: 1px solid rgba(135, 61, 240, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;">
+                    <span style="font-size: 18px;">💻</span>
+                    <span style="font-size: 9px; font-weight: 700; color: var(--text-primary); margin-top: 3px;">Deep Work</span>
+                    <span style="font-size: 8px; font-weight: 700; color: var(--purple);">30 min</span>
+                  </div>
+                  <div style="height: 76px; border-radius: 14px; background: rgba(255, 82, 82, 0.12); border: 1px solid rgba(255, 82, 82, 0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;">
+                    <span style="font-size: 18px;">💢</span>
+                    <span style="font-size: 9px; font-weight: 700; color: var(--text-primary); margin-top: 3px;">Anger</span>
+                    <span style="font-size: 8px; font-weight: 700; color: #FF5252;">30 min</span>
+                  </div>
+                  <div style="height: 76px; border-radius: 14px; background: rgba(255, 255, 255, 0.65); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px;">
+                    <span style="width: 22px; height: 22px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center;">+</span>
+                    <span style="font-size: 9px; font-weight: 700; color: var(--text-primary); margin-top: 5px;">Add Preset</span>
+                  </div>
                 </div>
 
                 <div class="milestone-section">
-                  <div class="ms-sec-title">Focus Activities <span class="ms-count">3</span></div>
+                  <div class="ms-sec-title" style="font-size: 9px; font-weight: 800; color: var(--purple); letter-spacing: 1.2px; text-transform: uppercase;">Focus Activities <span class="ms-count">3</span></div>
 
                   <div class="ms-card">
-                    <span style="font-size: 14px;">💻</span>
+                    <span style="font-size: 15px;">💻</span>
                     <div class="ms-card-content">
                       <div class="ms-card-name">Coding Practice</div>
                       <div class="ms-card-meta">
-                        <span class="ms-time-badge">⏱ 2h 15m today</span>
+                        <span class="ms-time-badge">⏱ 25 min</span>
                       </div>
                     </div>
-                    <span class="ms-star-badge">▶ 25m</span>
+                    <span class="ms-star-badge">▶ Start</span>
                   </div>
 
                   <div class="ms-card">
-                    <span style="font-size: 14px;">📖</span>
+                    <span style="font-size: 15px;">📖</span>
                     <div class="ms-card-content">
                       <div class="ms-card-name">Read Books</div>
                       <div class="ms-card-meta">
-                        <span class="ms-time-badge">⏱ 40m today</span>
+                        <span class="ms-time-badge">⏱ 25 min</span>
                       </div>
                     </div>
-                    <span class="ms-star-badge">▶ 25m</span>
+                    <span class="ms-star-badge">▶ Start</span>
                   </div>
 
                   <div class="ms-card">
-                    <span style="font-size: 14px;">🧘</span>
+                    <span style="font-size: 15px;">🧘</span>
                     <div class="ms-card-content">
                       <div class="ms-card-name">Meditation Session</div>
                       <div class="ms-card-meta">
-                        <span class="ms-time-badge">⏱ 15m today</span>
+                        <span class="ms-time-badge">⏱ 15 min</span>
                       </div>
                     </div>
-                    <span class="ms-star-badge">▶ 15m</span>
-                  </div>
-                </div>
-
-                <div class="milestone-section">
-                  <div class="ms-sec-title">Recent Sessions <span class="ms-count"
-                      style="background:#E0F5EB; color:#20A46B;">2</span></div>
-
-                  <div class="ms-card completed">
-                    <div class="ms-checkbox checked">✓</div>
-                    <div class="ms-card-content">
-                      <div class="ms-card-name">Deep Work • Coding</div>
-                      <div class="ms-card-meta">
-                        <span class="ms-date-badge">Today • 2:45 PM</span>
-                        <span class="ms-time-badge">⏱ 25m</span>
-                        <span class="ms-star-badge">★ +10</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="ms-card completed">
-                    <div class="ms-checkbox checked">✓</div>
-                    <div class="ms-card-content">
-                      <div class="ms-card-name">Book Reading</div>
-                      <div class="ms-card-meta">
-                        <span class="ms-date-badge">Today • 11:10 AM</span>
-                        <span class="ms-time-badge">⏱ 40m</span>
-                        <span class="ms-star-badge">★ +15</span>
-                      </div>
-                    </div>
+                    <span class="ms-star-badge">▶ Start</span>
                   </div>
                 </div>
               </div>
-
-              <button class="phone-fab">
-                <svg viewBox="0 0 24 24" width="16" height="16" stroke="white" stroke-width="3" fill="none"
-                  stroke-linecap="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-              </button>
             </div>
 
             <!-- SCREEN 3: BUDGET -->
